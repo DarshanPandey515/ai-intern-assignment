@@ -62,3 +62,13 @@ def fetch_posts(url=API_URL, limit=POST_LIMIT, timeout=TIMEOUT_SECOND):
 
     logger.info("Fetched and Transformed %d posts", len(docs))
     return docs
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    
+    for doc in fetch_posts():
+        print(doc["doc_id"], "|", doc["title"][:40], "|", doc["word_count"], "words")
+
+if __name__ == "__main__":
+    main()
