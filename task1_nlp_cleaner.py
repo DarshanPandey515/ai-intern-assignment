@@ -80,3 +80,33 @@ def preprocess_text(text, stem=False):
         tokens = [simple_stem(t) for t in tokens]
 
     return tokens
+
+
+def analyze_tickets(cleaned_tickets, output_path=OUTPUT_FILE, top_n=5):
+    category_counts = Counter(t["category"] for t in cleaned_tickets)
+
+    keyword_counts = Counter()
+    records = []
+
+    for ticket in cleaned_tickets:
+        tokens = preprocess_text(ticket["query"])
+        keyword_counts.update(tokens)
+        records.append({**ticket, "tokens": tokens})
+
+    top_keywords = keyword_counts.most_common(top_n)
+
+    print("Tickets per category:", dict(category_counts))
+    print(f"Top {top_n} keywords:")
+
+    for word, count in top_keywords:
+        print(f"  {word}: {count}")
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(records, f, indent=2, ensure_ascii=False)
+
+    logger.info("Saved %d records to %s", len(records), output_path)
+
+    return {"category_counts": dict(category_counts), "top_keywords": top_keywords}
