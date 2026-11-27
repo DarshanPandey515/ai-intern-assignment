@@ -2,7 +2,7 @@
   {
     "ticket_id": "T-101",
     "category": "IT",
-    "query": "How do I reset my VPN password??\nUrgent!!",
+    "query": " How do I reset my VPN password?? <br>Urgent!! ",
     "status": "open"
   },
   {
@@ -14,33 +14,23 @@
   {
     "ticket_id": "T-101",
     "category": "IT",
-    "query": "How do I reset my VPN password??\nUrgent!!",
+    "query": " How do I reset my VPN password?? <br>Urgent!! ",
     "status": "open"
   },
   {
     "ticket_id": "T-103",
     "category": "IT",
-    "query": "My laptop screen is flickering after the latest Windows update…",
+    "query": "My laptop screen is flickering after the latest Windows update...",
     "status": "open"
   },
-  {
-    "ticket_id": "T-104",
-    "category": "HR",
-    "query": " ",
-    "status": "open"
-  },
+  { "ticket_id": "T-104", "category": "HR", "query": " ", "status": "open" },
   {
     "ticket_id": "T-105",
     "category": "Finance",
     "query": "How can I submit my travel & meal expense reimbursement receipts?",
     "status": "closed"
   },
-  {
-    "ticket_id": "T-106",
-    "category": "IT",
-    "query": null,
-    "status": "open"
-  },
+  { "ticket_id": "T-106", "category": "IT", "query": null, "status": "open" },
   {
     "ticket_id": "T-107",
     "category": "HR",
