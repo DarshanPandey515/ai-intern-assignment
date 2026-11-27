@@ -90,7 +90,7 @@ fetch_posts("https://bad-host.invalid/posts")
 ## Assumptions
 
 - I started with the stop-word examples in the assignment and added common words such as `a`, `an`, `of`, `in`, and `with`. Keyword counts depend on this list.
-- Duplicate IDs are removed before invalid queries are filtered. The first occurrence is kept.
+- Invalid tickets (missing, empty, or whitespace-only queries, and those left empty after HTML removal) are filtered out first. Duplicate `ticket_id`s are then removed, keeping the first valid occurrence.
 - When multiple keywords have the same frequency, their original order of appearance is used.
 - Punctuation is replaced with spaces rather than deleted, so words do not get joined together. For example, `Wi-Fi` becomes `wi fi`.
 - HTML tags are replaced with spaces, followed by whitespace cleanup.
