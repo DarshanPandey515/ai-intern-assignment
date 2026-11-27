@@ -17,3 +17,13 @@ STOP_WORDS = {
 
 HTML_TAG_RE = re.compile(r"<[^>]+>")
 NON_ALNUM_RE = re.compile(r"[^a-z0-9\s]")
+
+
+
+def load_tickets(path=INPUT_FILE):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def strip_html(text):
+    return HTML_TAG_RE.sub(" ", text)
