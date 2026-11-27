@@ -67,3 +67,16 @@ def simple_stem(word):
             return word[: -len(suffix)]
 
     return word
+
+
+def preprocess_text(text, stem=False):
+    text = text.lower()
+    text = NON_ALNUM_RE.sub(" ", text)
+
+    tokens = text.split()
+    tokens = [t for t in tokens if t not in STOP_WORDS]
+
+    if stem:
+        tokens = [simple_stem(t) for t in tokens]
+
+    return tokens
