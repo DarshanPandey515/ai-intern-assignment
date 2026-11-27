@@ -33,26 +33,24 @@ def clean_tickets(tickets):
     
     for ticket in tickets:
         ticket_id = ticket.get("ticket_id")
-        
-        if ticket_id in seen_ids:
-            logger.info("Dropping duplicate ticket %s", ticket_id)
-            continue
-        
-        seen_ids.add(ticket_id)
-
         query = ticket.get("query")
         
         if not isinstance(query, str) or not query.strip():
             logger.info("Dropping ticket %s: empty or missing query", ticket_id)
             continue
-
+        
         text = strip_html(query)
         text = " ".join(text.split())  
         
         if not text:
             logger.info("Dropping ticket %s: nothing left after HTML removal", ticket_id)
             continue
-
+        
+        if ticket_id in seen_ids:
+            logger.info("Dropping duplicate ticket %s", ticket_id)
+            continue
+        
+        seen_ids.add(ticket_id)
         cleaned.append({**ticket, "query": text})
         
     return cleaned
