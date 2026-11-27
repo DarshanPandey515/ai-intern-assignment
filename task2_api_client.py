@@ -1,6 +1,6 @@
 import logging
 import requests
-
+import copy
 
 logger = logging.getLogger(__name__)
 
@@ -46,19 +46,23 @@ def fetch_posts(url=API_URL, limit=POST_LIMIT, timeout=TIMEOUT_SECOND):
     
     except requests.exceptions.Timeout:
         logger.warning("Request timed out after %ss. Using fallback data.", timeout)
-        return list(FALLBACK_DOCS)
+        return copy.deepcopy(FALLBACK_DOCS)
     
     except requests.exceptions.ConnectionError as exc:
         logger.warning("Connection error: %s. Using fallback data.", exc)
-        return list(FALLBACK_DOCS)
+        return copy.deepcopy(FALLBACK_DOCS)
     
     except requests.exceptions.HTTPError as exc:
         logger.warning("Bad HTTP status: %s. Using fallback data.", exc)
-        return list(FALLBACK_DOCS)
+        return copy.deepcopy(FALLBACK_DOCS)
+
+    except requests.exceptions.RequestException as exc:
+        logger.warning("Request failed: %s. Using fallback data.", exc)
+        return copy.deepcopy(FALLBACK_DOCS)
     
     except (ValueError, KeyError, TypeError) as exc:
         logger.warning("Unexpected response format: %r. Using fallback data.", exc)
-        return list(FALLBACK_DOCS)
+        return copy.deepcopy(FALLBACK_DOCS)
 
     logger.info("Fetched and Transformed %d posts", len(docs))
     return docs
