@@ -57,3 +57,13 @@ def clean_tickets(tickets):
         cleaned.append({**ticket, "query": text})
         
     return cleaned
+
+def simple_stem(word):
+    for suffix in ("ing", "ed", "es", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            if suffix == "s" and word.endswith("ss"):
+                return word
+
+            return word[: -len(suffix)]
+
+    return word
