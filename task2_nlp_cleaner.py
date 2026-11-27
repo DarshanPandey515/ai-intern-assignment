@@ -24,3 +24,41 @@ FALLBACK_DOCS = [
         "word_count": 10
     },
 ]
+
+
+def transform_post(post):
+    return {
+        "doc_id": post["id"],
+        "title": post["title"].strip(),
+        "content": post["body"].replace("\n", " ").strip(),
+        "word_count": len(post["body"].split()),
+    }
+
+
+def fetch_posts(url=API_URL, limit=POST_LIMIT, timeout=TIMEOUT_SECOND):
+    logger.info("Starting request to %s (timeout=%ss)", url, timeout)
+    
+    try:
+        response = requests.get(url, timeout=timeout)
+        response.raise_for_status()
+        posts = response.json()
+        docs = [transform_post(p) for p in posts[:limit]]
+    
+    except requests.exceptions.Timeout:
+        logger.warning("Request timed out after %ss. Using fallback data.", timeout)
+        return list(FALLBACK_DOCS)
+    
+    except requests.exceptions.ConnectionError as exc:
+        logger.warning("Connection error: %s. Using fallback data.", exc)
+        return list(FALLBACK_DOCS)
+    
+    except requests.exceptions.HTTPError as exc:
+        logger.warning("Bad HTTP status: %s. Using fallback data.", exc)
+        return list(FALLBACK_DOCS)
+    
+    except (ValueError, KeyError, TypeError) as exc:
+        logger.warning("Unexpected response format: %r. Using fallback data.", exc)
+        return list(FALLBACK_DOCS)
+
+    logger.info("Fetched and Transformed %d posts", len(docs))
+    return docs
