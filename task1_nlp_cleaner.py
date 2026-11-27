@@ -110,3 +110,19 @@ def analyze_tickets(cleaned_tickets, output_path=OUTPUT_FILE, top_n=5):
     logger.info("Saved %d records to %s", len(records), output_path)
 
     return {"category_counts": dict(category_counts), "top_keywords": top_keywords}
+
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+    tickets = load_tickets()
+    cleaned = clean_tickets(tickets)
+
+    logger.info("%d raw tickets -> %d valid tickets", len(tickets), len(cleaned))
+
+    analyze_tickets(cleaned)
+
+
+if __name__ == "__main__":
+    main()
