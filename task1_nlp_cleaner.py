@@ -27,3 +27,33 @@ def load_tickets(path=INPUT_FILE):
 
 def strip_html(text):
     return HTML_TAG_RE.sub(" ", text)
+
+def clean_tickets(tickets):
+    seen_ids = set()
+    cleaned = []
+    
+    for ticket in tickets:
+        ticket_id = ticket.get("ticket_id")
+        
+        if ticket_id in seen_ids:
+            logger.info("Dropping duplicate ticket %s", ticket_id)
+            continue
+        
+        seen_ids.add(ticket_id)
+
+        query = ticket.get("query")
+        
+        if not isinstance(query, str) or not query.strip():
+            logger.info("Dropping ticket %s: empty or missing query", ticket_id)
+            continue
+
+        text = strip_html(query)
+        text = " ".join(text.split())  
+        
+        if not text:
+            logger.info("Dropping ticket %s: nothing left after HTML removal", ticket_id)
+            continue
+
+        cleaned.append({**ticket, "query": text})
+        
+    return cleaned
