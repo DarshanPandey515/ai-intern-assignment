@@ -8,8 +8,7 @@ logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).parent
 INPUT_FILE = BASE_DIR / "data" / "support_tickets.json"
-OUTPUT_FILE = BASE_DIR / "data" / "clean_tickets.json"
-
+OUTPUT_FILE = BASE_DIR / "data" / "cleaned_tickets.json" 
 
 STOP_WORDS = {
     "the", "is", "on", "and", "do", "i", "my", "to", "from", "or", "can", "how", "what", "after", "a", "an", "of", "in", "for", "with", "are", "be", "it", "me", "we", "our", "you", "your", "at", "by", "get", "does", "many",
