@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 API_URL = "https://jsonplaceholder.typicode.com/posts"
 
-TIMOUT_SECONDS = 10
+TIMEOUT_SECOND = 10
 POST_LIMIT = 5
 
 
